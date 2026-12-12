@@ -1,0 +1,52 @@
+/* Home 화면 배치. 컴포넌트 모양은 여기서 바꾸지 않습니다. */
+
+.home {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-16) var(--space-6);
+  background: var(--color-bg-subtle);
+}
+
+.home__hero {
+  max-width: 640px;
+  text-align: center;
+}
+
+.home__eyebrow {
+  color: var(--color-brand);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home__title {
+  margin-top: var(--space-3);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.home__desc {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .home__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .home__actions {
+    flex-direction: column;
+  }
+}

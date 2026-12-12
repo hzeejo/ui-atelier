@@ -1,0 +1,22 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# 디자인 토큰
+
+`src/styles/tokens.css` 의 변수예요. 컴포넌트와 화면 CSS 는 이 변수만 씁니다.
+Figma 변수가 바뀌면 `/figma-to-component` 가 이 파일을 먼저 맞춥니다.
+
+## 색 · 역할
+
+<ColorPalette>
+  <ColorItem title="Brand" subtitle="--color-brand" colors={{ brand: 'var(--color-brand)', hover: 'var(--color-brand-hover)', active: 'var(--color-brand-active)', subtle: 'var(--color-brand-subtle)' }} />
+  <ColorItem title="Text" subtitle="--color-text-*" colors={{ strong: 'var(--color-text-strong)', base: 'var(--color-text)', muted: 'var(--color-text-muted)', disabled: 'var(--color-text-disabled)' }} />
+  <ColorItem title="Background" subtitle="--color-bg-*" colors={{ bg: 'var(--color-bg)', subtle: 'var(--color-bg-subtle)', muted: 'var(--color-bg-muted)' }} />
+  <ColorItem title="Border" subtitle="--color-border-*" colors={{ base: 'var(--color-border)', strong: 'var(--color-border-strong)' }} />
+  <ColorItem title="Danger" subtitle="--color-danger-*" colors={{ base: 'var(--color-danger)', subtle: 'var(--color-danger-subtle)' }} />
+</ColorPalette>
+
+## 글자 크기
+
+<Typeset fontSizes={[12, 14, 16, 18, 24, 32]} fontWeight={500} sampleText="Figma 디자인을 React 로" fontFamily="var(--font-family-base)" />

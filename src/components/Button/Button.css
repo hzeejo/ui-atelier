@@ -1,0 +1,117 @@
+/*
+ * Button
+ * 마크업:  <button class="ua-button" data-variant="primary" data-size="md">…</button>
+ * 변형:    data-variant  primary(기본) · secondary · ghost · danger
+ *          data-size     sm · md(기본) · lg
+ *          data-full-width
+ * 값은 모두 tokens.css 변수만 씁니다.
+ */
+
+.ua-button {
+  --btn-bg: var(--color-brand);
+  --btn-bg-hover: var(--color-brand-hover);
+  --btn-bg-active: var(--color-brand-active);
+  --btn-fg: var(--color-text-on-brand);
+  --btn-border: transparent;
+  --btn-height: 40px;
+  --btn-px: var(--space-4);
+  --btn-gap: var(--space-2);
+  --btn-font-size: var(--font-size-sm);
+  --btn-radius: var(--radius-md);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  height: var(--btn-height);
+  padding: 0 var(--btn-px);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--btn-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .ua-button:hover:not(:disabled) {
+    background: var(--btn-bg-hover);
+  }
+}
+
+.ua-button:active:not(:disabled) {
+  background: var(--btn-bg-active);
+}
+
+.ua-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.ua-button:disabled {
+  --btn-bg: var(--color-bg-muted);
+  --btn-fg: var(--color-text-disabled);
+  --btn-border: transparent;
+  cursor: not-allowed;
+}
+
+/* ── 모양 ─────────────────────────────────── */
+.ua-button[data-variant='secondary'] {
+  --btn-bg: var(--color-bg);
+  --btn-bg-hover: var(--color-bg-subtle);
+  --btn-bg-active: var(--color-bg-muted);
+  --btn-fg: var(--color-text-strong);
+  --btn-border: var(--color-border);
+}
+
+.ua-button[data-variant='ghost'] {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-bg-subtle);
+  --btn-bg-active: var(--color-bg-muted);
+  --btn-fg: var(--color-text-strong);
+}
+
+.ua-button[data-variant='danger'] {
+  --btn-bg: var(--color-danger);
+  --btn-bg-hover: var(--color-danger);
+  --btn-bg-active: var(--color-danger);
+}
+
+.ua-button[data-variant='danger']:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+/* ── 크기 ─────────────────────────────────── */
+.ua-button[data-size='sm'] {
+  --btn-height: 32px;
+  --btn-px: var(--space-3);
+  --btn-gap: var(--space-1);
+  --btn-font-size: var(--font-size-xs);
+  --btn-radius: var(--radius-sm);
+}
+
+.ua-button[data-size='lg'] {
+  --btn-height: 48px;
+  --btn-px: var(--space-5);
+  --btn-font-size: var(--font-size-md);
+  --btn-radius: var(--radius-lg);
+}
+
+.ua-button[data-full-width] {
+  display: flex;
+  width: 100%;
+}
+
+.ua-button__icon {
+  display: inline-flex;
+  width: 1.15em;
+  height: 1.15em;
+}
